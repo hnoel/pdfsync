@@ -1,18 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
+plugins { id("com.android.application")  }
 android {
     namespace = "org.example.pdfsync"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig {
         applicationId = "org.example.pdfsync"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
-    kotlinOptions { jvmTarget = "17" }
     packaging { resources.excludes += "META-INF/{LICENSE*,NOTICE*}" }
 }
 dependencies {
