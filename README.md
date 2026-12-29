@@ -8,6 +8,6 @@ Downloads one PDF over FTPS on a schedule and keeps it for offline use.
 - Interval: 15 minutes minimum; Android may delay runs to save battery.
 - Servers that require TLS session reuse (e.g. vsftpd `require_ssl_reuse=YES`) may reject the data connection.
 
-Build: `gradle assembleDebug` (JDK 17, Gradle 9.9.4, Android SDK 36).
+Build: `gradle assembleDebug` (JDK 17, Gradle 9.9.4, Android SDK 37).
 
 License: GPL-3.0-or-later.
