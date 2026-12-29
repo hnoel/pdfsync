@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.text.InputType
+import android.view.WindowManager
 import android.widget.*
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts.OpenDocument
@@ -21,6 +22,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Keep server settings out of screenshots and the recent-apps preview.
+        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         layout = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(32, 32, 32, 32) }
         val host = field("Host", store.get("host"))
         val port = field("Port (21 explicit, 990 implicit)", store.get("port", "21"), InputType.TYPE_CLASS_NUMBER)
@@ -51,7 +54,9 @@ class MainActivity : ComponentActivity() {
         status = TextView(this)
         layout.addView(status)
         button("Refresh status") { showStatus() }
-        setContentView(ScrollView(this).apply { fitsSystemWindows = true; addView(layout) })
+        val root = ScrollView(this).apply { fitsSystemWindows = true; addView(layout) }
+        root.setFilterTouchesWhenObscured(true) // ignore taps made through overlays (tapjacking)
+        setContentView(root)
     }
 
     override fun onResume() { super.onResume(); showStatus() }

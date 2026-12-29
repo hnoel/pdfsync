@@ -48,7 +48,7 @@ jobs:
       - name: mobsfscan
         uses: MobSF/mobsfscan@main
         with:
-          args: 'app/src/main --sarif --output mobsfscan.sarif || true'
+          args: 'app/src/main --config .mobsf --sarif --output mobsfscan.sarif || true'
       - name: Upload mobsfscan SARIF artifact
         if: ${{ !cancelled() && hashFiles('mobsfscan.sarif') != '' }}
         uses: actions/upload-artifact@v7

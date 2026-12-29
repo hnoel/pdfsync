@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Accepted risks. Review these if the app's threat model changes.
+---
+- ignore-rules:
+  # SafetyNet Attestation is shut down; its successor needs Google Play services and a backend.
+  - android_safetynet
+  # Root detection is easily bypassed and would not protect a user-owned PDF on their own device.
+  - android_root_detection
+  # Public CT logs do not cover the self-signed or private-CA certificates this app is built to trust.
+  - android_certificate_transparency
