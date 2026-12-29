@@ -18,7 +18,7 @@ jobs:
       - run: gradle testDebugUnitTest lintDebug assembleDebug
       - name: SBOM (CycloneDX)
         run: gradle cyclonedxBom
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: apk-sbom-reports
           path: |
