@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 name: CI
-on: [push, pull_request]
+on:
+  push:
+    branches: [main, master]
+  pull_request:
 permissions:
   contents: read
 jobs:
@@ -27,6 +30,7 @@ jobs:
     permissions:
       contents: read
       security-events: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -57,4 +61,4 @@ jobs:
         with:
           api-level: 34
           arch: x86_64
-          script: ./ci/dynamic.sh
+          script: bash ci/dynamic.sh
