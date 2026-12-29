@@ -4,7 +4,8 @@ set -euo pipefail
 mkdir -p ci/root
 printf '%%PDF-1.4\ntest\n' > ci/root/doc.pdf
 openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=ci \
-  -addext "subjectAltName=IP:10.0.2.2" -keyout ci/key.pem -out ci/cert.pem
+         -addext "subjectAltName=IP:10.0.2.2" \
+         -keyout ci/key.pem -out ci/cert.pem
 python3 ci/ftps_server.py & trap "kill $!" EXIT
 sleep 3
 gradle connectedDebugAndroidTest \
