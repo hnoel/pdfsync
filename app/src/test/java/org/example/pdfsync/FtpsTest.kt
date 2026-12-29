@@ -6,7 +6,7 @@ import org.junit.Test
 import java.io.File
 
 class FtpsTest {
-    private fun file(text: String) = File.createTempFile("t", ".pdf").apply { writeText(text); deleteOnExit() }
+    private fun file(text: String) = File.createTempFile("pdfsync-", ".pdf").apply { writeText(text); deleteOnExit() }
 
     @Test fun acceptsPdf() = assertTrue(Ftps.isPdf(file("%PDF-1.7")))
     @Test fun rejectsOtherContent() = assertFalse(Ftps.isPdf(file("<html></html>")))

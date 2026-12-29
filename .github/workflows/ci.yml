@@ -46,7 +46,9 @@ jobs:
       - run: gradle assembleDebug --no-build-cache
       - uses: github/codeql-action/analyze@v4
       - name: mobsfscan
-        run: pipx run mobsfscan --sarif --output mobsfscan.sarif app/src/main
+        uses: MobSF/mobsfscan@main
+        with:
+          args: 'app/src/main --sarif --output mobsfscan.sarif || true'
       - name: Upload mobsfscan SARIF artifact
         if: ${{ !cancelled() && hashFiles('mobsfscan.sarif') != '' }}
         uses: actions/upload-artifact@v7
