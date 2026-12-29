@@ -11,3 +11,7 @@ Downloads one PDF over FTPS on a schedule and keeps it for offline use.
 Build: `gradle assembleDebug` (JDK 17, Gradle 9.9.4, Android SDK 37).
 
 License: GPL-3.0-or-later.
+
+## Releases
+Add the repository secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`, then push a tag such as `v1.0.0`.
+In Obtainium, add this repository's GitHub URL.
