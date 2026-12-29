@@ -45,15 +45,10 @@ jobs:
         with: { languages: java-kotlin, build-mode: manual }
       - run: gradle assembleDebug --no-build-cache
       - uses: github/codeql-action/analyze@v4
-
       - name: mobsfscan
         uses: MobSF/mobsfscan@main
         with:
-          args: 'app/src/main --sarif --output results.sarif || true'
-    - name: Upload mobsfscan report
-      uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066
-      with:
-        sarif_file: results.sarif
+          args: 'app/src/main --sarif --output mobsfscan.sarif || true'
       - name: Upload mobsfscan SARIF artifact
         if: ${{ !cancelled() && hashFiles('mobsfscan.sarif') != '' }}
         uses: actions/upload-artifact@v7
